@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayda Nassir</title>
+<meta name="description" content="Ayda Nassir — full-stack and DevOps engineer, M2 Cloud Computing & Data Infrastructures at ENSIMAG / Université Grenoble Alpes. Looking for an end-of-studies internship from 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111418'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='28' fill='white' text-anchor='middle'%3EAN%3C/text%3E%3Ccircle cx='52' cy='12' r='6' fill='%23e6261f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident personal site a recruiter opens from an email
+   IDEA   a metro map: every skill is a station, the lines (back-end, front-end, DevOps, distributed) meet at one hub — her
+   PICTURE an animated network map "reel" where packets ride the lines through Java, Angular, Docker, RabbitMQ…
+   COLOUR white / night #0e1116, ink, line colours red, blue, amber, green
+   TYPE   Figtree 800 display + Figtree text
+   LAYOUT name across the top, the live map full width beneath; phone: name, map, buttons stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#4a515c,#a7afbb);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f4f6f8,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#21c27a);--station:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px;display:flex;align-items:center;gap:14px}
+h2 .dot{width:20px;height:20px;border-radius:50%;border:5px solid var(--c,var(--ink));background:var(--station);flex:none}
+h3{font-size:22px}
+p{margin:0 0 14px;max-width:68ch}
+.mute{color:var(--mute)}
+/* progress line */
+#prog{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red) 0 25%,var(--blue) 25% 50%,var(--amber) 50% 75%,var(--green) 75%);z-index:30}
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:999px;display:flex;align-items:center;gap:7px;min-height:44px}
+.links a::before{content:"";width:9px;height:9px;border-radius:50%;border:2.5px solid var(--c);background:var(--station);transition:background .2s}
+.links a.on::before,.links a:hover::before{background:var(--c)}
+.links a:focus-visible,.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+/* hero */
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:.98}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:700;margin:16px 0 0}
+.role span{white-space:nowrap}
+.side p{font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.fig{position:relative;height:clamp(300px,44vw,480px);margin-top:36px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;padding:14px max(5vw,16px);font-size:14px;font-weight:500;max-width:1240px;margin:0 auto}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:26px;height:6px;border-radius:3px;background:var(--c)}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.fact{background:var(--panel);border-radius:14px;padding:18px}
+.fact b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.fact span{font-size:14px;color:var(--mute)}
+/* skills as metro lines */
+.lines{display:grid;gap:30px}
+.line h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.line h3 i{width:28px;height:8px;border-radius:4px;background:var(--c)}
+.line ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:18px}
+.line li{position:relative;padding:22px 22px 0 0;font-weight:500;font-size:15px;white-space:nowrap;border-top:8px solid var(--c);transform-origin:0 0;transition:transform .7s ease}
+.line li::before{content:"";position:absolute;top:-14px;left:0;width:20px;height:20px;border-radius:50%;background:var(--station);border:4px solid var(--ink)}
+.line li:last-child{border-top-color:transparent;background:linear-gradient(var(--c),var(--c)) 0 -8px/22px 8px no-repeat}
+.pre .line li{transform:scaleX(.001)}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.proj{background:var(--panel);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.proj .tag{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.proj .tag i{width:14px;height:14px;border-radius:50%;border:4px solid var(--c);background:var(--station)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.stack span{font-size:13px;font-weight:500;border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:3px 10px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl>li{display:grid;grid-template-columns:150px 28px minmax(0,1fr);gap:0 14px;padding-bottom:28px;position:relative}
+.tl>li::after{content:"";position:absolute;left:calc(150px + 14px + 11px);top:8px;bottom:-8px;width:6px;background:var(--c);border-radius:3px}
+.tl>li:last-child::after{display:none}
+.tl .when{font-weight:700;font-size:15px;text-align:right;padding-top:2px;white-space:nowrap}
+.tl .stn{width:28px;height:28px;border-radius:50%;border:6px solid var(--c);background:var(--station);position:relative;z-index:1}
+.tl h3{font-size:19px;margin-bottom:4px}
+.tl .org{color:var(--mute);font-weight:500;margin-bottom:8px}
+.tl ul{margin:0;padding-left:18px}
+.tl ul li{margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips div{background:var(--panel);border-radius:12px;padding:12px 16px}
+.chips b{display:block}
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(36px,5.5vw,64px)}
+.contact .btn{border-color:var(--bg);color:var(--bg)}
+.contact .btn.solid{background:var(--bg);color:var(--ink)}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;font-size:16px}
+.contact dt{opacity:.7}
+.contact dd{margin:0;overflow-wrap:anywhere}
+#copied{font-size:14px;min-height:20px;margin-top:10px;opacity:.85}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1240px;margin:0 auto}
+@media(max-width:900px){.hero .top,.about,.two,.contact .grid{grid-template-columns:minmax(0,1fr);gap:28px}.links{margin-left:0}}
+@media(max-width:600px){.projects{grid-template-columns:minmax(0,1fr)}.tl>li{grid-template-columns:28px minmax(0,1fr)}.tl .when{grid-column:2;text-align:left;order:-1}.tl .stn{grid-row:1/span 2;grid-column:1}.tl>li::after{left:11px}.links a{padding:8px 9px;font-size:14px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.line li{transition:none}.pre .line li{transform:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ayda Nassir, back to top">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="currentColor"/>
+        <path d="M6 46 H22 L32 36 L42 26 H58" fill="none" stroke="#e6261f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="32" y="30" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="800" font-size="22" fill="var(--bg)">AN</text>
+        <circle cx="32" cy="36" r="6" fill="var(--bg)" stroke="#e6261f" stroke-width="3"/>
+      </svg>
+      Ayda Nassir
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about" style="--c:var(--red)">About</a>
+      <a href="#skills" style="--c:var(--blue)">Skills</a>
+      <a href="#projects" style="--c:var(--amber)">Projects</a>
+      <a href="#experience" style="--c:var(--green)">Experience</a>
+      <a href="#contact" style="--c:var(--ink)">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap top">
+    <div>
+      <h1>Ayda Nassir</h1>
+      <p class="role"><span>Full-stack Java</span> &amp; <span>DevOps engineer</span></p>
+    </div>
+    <div class="side">
+      <p>M2 Cloud Computing &amp; Data Infrastructures at ENSIMAG / Université Grenoble Alpes. Looking for a 4 to 6-month end-of-studies internship from early 2027.</p>
+      <div class="cta">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/AydaNas" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ayda-shafi" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="fig" id="mapbox" role="img" aria-label="Animated map of Ayda's skills as metro lines: back-end, front-end, DevOps and distributed systems meeting at one hub">
+    <canvas id="map"></canvas>
+  </div>
+  <div class="legend" aria-hidden="true">
+    <span style="--c:var(--red)"><i></i>Back-end</span>
+    <span style="--c:var(--blue)"><i></i>Front-end</span>
+    <span style="--c:var(--amber)"><i></i>DevOps &amp; CI/CD</span>
+    <span style="--c:var(--green)"><i></i>Data &amp; distributed systems</span>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <h2 style="--c:var(--red)"><span class="dot"></span>About</h2>
+    <div class="about">
+      <div>
+        <p>I build complete web applications, from the REST API and the database to the Angular front end, then ship them in containers through a CI/CD pipeline. My favourite stack is Java and Spring Boot, with Docker and Jenkins around it.</p>
+        <p>My master's at ENSIMAG focuses on cloud and distributed infrastructure, so I also enjoy the layer underneath: message queues with RabbitMQ, parallel computing with MPI and OpenMP, and Linux systems.</p>
+        <p>Before that I co-founded a small web start-up in Ethiopia, taught at Addis Ababa University, and completed a Java full-stack bootcamp in France. I work in English and French.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>M2</b><span>Cloud Computing &amp; Data Infrastructures, ENSIMAG / UGA</span></div>
+        <div class="fact"><b>2027</b><span>Available for a 4–6 month internship</span></div>
+        <div class="fact"><b>3</b><span>Languages: English, French (B2), Amharic</span></div>
+        <div class="fact"><b>IBM</b><span>Docker certification</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="background:var(--panel)">
+  <div class="wrap">
+    <h2 style="--c:var(--blue)"><span class="dot"></span>Skills</h2>
+    <div class="lines" id="lines"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 style="--c:var(--amber)"><span class="dot"></span>Projects</h2>
+    <div class="projects" id="projs"></div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2 style="--c:var(--green)"><span class="dot"></span>Experience</h2>
+      <ol class="tl" id="exp"></ol>
+    </div>
+    <div>
+      <h2 style="--c:var(--blue)"><span class="dot"></span>Education</h2>
+      <ol class="tl" id="edu"></ol>
+      <h3 style="margin:8px 0 14px">Certifications</h3>
+      <div class="chips">
+        <div><b>Docker</b><span class="mute">IBM</span></div>
+        <div><b>Entrepreneurship workshop</b><span class="mute">EDC Ethiopia, UNDP</span></div>
+        <div><b>Teaching training</b><span class="mute">Addis Ababa University</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Let's build something.</h2>
+      <p style="font-size:18px">Open to end-of-studies internships in full-stack Java, back-end or DevOps, from early 2027, anywhere in France.</p>
+      <div class="cta">
+        <a class="btn solid" href="mailto:aydanshafi@gmail.com">Email me</a>
+        <button class="btn" id="copy" type="button">Copy email</button>
+      </div>
+      <div id="copied" aria-live="polite"></div>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>aydanshafi@gmail.com</dd>
+      <dt>University</dt><dd>ayda.nassir-shafi@etu.univ-grenoble-alpes.fr</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/AydaNas" target="_blank" rel="noopener">github.com/AydaNas</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ayda-shafi" target="_blank" rel="noopener">linkedin.com/in/ayda-shafi</a></dd>
+      <dt>Based in</dt><dd>Grenoble, France</dd>
+    </dl>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Ayda Nassir</span><span>Hand-coded HTML, CSS &amp; canvas</span></footer>
+
+<script>
+{
+const skills=[
+  {n:"Back-end",c:"var(--red)",s:["Java","Spring Boot","Node.js","Express.js","PHP (CodeIgniter)","REST APIs","MVC","OOP"]},
+  {n:"Front-end",c:"var(--blue)",s:["Angular","JavaScript","HTML / CSS"]},
+  {n:"DevOps & CI/CD",c:"var(--amber)",s:["Docker","Docker Hub","Jenkins","CI/CD pipelines","GitLab","GitHub","SonarQube","Linux"]},
+  {n:"Data & distributed systems",c:"var(--green)",s:["SQL","MySQL","MongoDB","RabbitMQ","Java RMI","MPI","OpenMP","Python"]},
+  {n:"Testing & debugging",c:"var(--ink)",s:["Postman","API testing","GDB","Valgrind","Git"]}
+];
+const projs=[
+  {t:"Gestibanque",k:"Full-stack banking app · group project",c:"var(--red)",d:"A banking application with a Spring Boot REST API and an Angular front end. Images built and pushed to Docker Hub, with a Jenkins CI/CD pipeline and API tests in Postman.",s:["Java","Spring Boot","Angular","Docker","Jenkins","Postman"]},
+  {t:"Exam Hub API",k:"REST API · M2 team project",c:"var(--amber)",d:"A platform API for sharing past exam papers. Containerised with Docker, delivered through GitLab CI, and code quality tracked with SonarQube.",s:["Node.js","Express.js","Docker","GitLab CI","SonarQube"]},
+  {t:"SMS routing",k:"Distributed messaging · group project",c:"var(--green)",d:"An asynchronous SMS routing system built on message queues, so producers and consumers scale and fail independently.",s:["Java","RabbitMQ","Message queues"]},
+  {t:"5G / SCADA security testbed",k:"Research internship · LIG, UGA",c:"var(--blue)",d:"Studied protocol vulnerabilities in a 5G testbed (Open5GS, UERANSIM) and built a containerised SCADA simulation in Python with small-scale attack scenarios.",s:["Python","Docker","Open5GS","UERANSIM","Security"]}
+];
+const exp=[
+  {w:"Feb – Jun 2026",t:"Research intern, 5G / SCADA security",o:"LIG, Université Grenoble Alpes",c:"var(--green)",p:["Studied protocol vulnerabilities in a 5G testbed with Open5GS and UERANSIM","Built a containerised SCADA simulation in Python and Docker with attack scenarios"]},
+  {w:"2020 – 2021",t:"Co-founder & web developer",o:"Hepta-tech start-up, Ethiopia",c:"var(--red)",p:["Built client web applications in PHP (CodeIgniter, MVC), MySQL and WordPress","Designed features and SQL queries, fixed bugs and maintained sites in a small team"]},
+  {w:"2016 – 2019",t:"Assistant lecturer",o:"Addis Ababa University, Ethiopia",c:"var(--blue)",p:["Taught tutorials, prepared material and assessed student work"]}
+];
+const edu=[
+  {w:"2026 – now",t:"M2 Cloud Computing & Data Infrastructures",o:"ENSIMAG & Université Grenoble Alpes",c:"var(--blue)"},
+  {w:"2024 – 2026",t:"M1 Computer Science (MOSIG)",o:"ENSIMAG & Université Grenoble Alpes",c:"var(--blue)"},
+  {w:"2023 – 2024",t:"Java Full-Stack Developer training",o:"Global Knowledge, France",c:"var(--amber)"},
+  {w:"2019 – 2020",t:"Master, Engineering & Information Management",o:"Johannes Kepler University, Austria",c:"var(--red)"},
+  {w:"2012 – 2016",t:"Bachelor, Business & Information Systems",o:"Addis Ababa University · Great Distinction",c:"var(--green)"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+document.getElementById("lines").innerHTML=skills.map(l=>`<div class="line" style="--c:${l.c}"><h3><i></i>${esc(l.n)}</h3><ul>${l.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+document.getElementById("projs").innerHTML=projs.map(p=>`<article class="proj" style="--c:${p.c}"><div class="tag"><i></i>${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
+const tl=a=>a.map(e=>`<li style="--c:${e.c}"><div class="when">${esc(e.w)}</div><div class="stn"></div><div><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div>${e.p?`<ul>${e.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></li>`).join("");
+document.getElementById("exp").innerHTML=tl(exp);
+document.getElementById("edu").innerHTML=tl(edu);
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* skill lines draw in as they scroll into view */
+const skillSec=document.getElementById("skills");
+if(!reduce&&"IntersectionObserver" in window){
+  skillSec.classList.add("pre");
+  const lio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){skillSec.classList.remove("pre");lio.disconnect()}})},{threshold:.2});
+  lio.observe(skillSec);
+  setTimeout(()=>skillSec.classList.remove("pre"),4000);
+}
+
+/* scroll progress and active station in nav */
+const prog=document.getElementById("prog");
+const navLinks=[...document.querySelectorAll(".links a")];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+const onScroll=()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle("on",i===cur));
+};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* copy email */
+const cp=document.getElementById("copy"),msg=document.getElementById("copied");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("aydanshafi@gmail.com");msg.textContent="Copied: aydanshafi@gmail.com"}catch(e){msg.textContent="Email: aydanshafi@gmail.com"}});
+
+/* the reel: metro map with packets riding the lines */
+const cv=document.getElementById("map"),box=document.getElementById("mapbox"),ctx=cv.getContext("2d");
+const VW=1000,VH=420;
+const L=[
+  {k:"--red",pts:[[0,210],[1000,210]],st:[[90,"Java","up"],[250,"Spring Boot","up"],[750,"REST APIs","up"],[910,"SQL","up"]]},
+  {k:"--blue",pts:[[0,60],[350,60],[500,210],[650,360],[1000,360]],st:[[170,"Angular","up"],[830,"JavaScript","down"]]},
+  {k:"--amber",pts:[[0,360],[350,360],[500,210],[650,60],[1000,60]],st:[[170,"Docker","down"],[830,"Jenkins CI/CD","up"]]},
+  {k:"--green",pts:[[500,0],[500,420]],st:[[110,"RabbitMQ","right"],[310,"MongoDB","right"]]}
+];
+let W=0,H=0,cols={},t0=performance.now(),scrollOff=0;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const resolve=()=>{const p=document.createElement("span");document.body.appendChild(p);["--red","--blue","--amber","--green","--ink","--bg","--rule","--mute"].forEach(k=>{p.style.color=`var(${k})`;cols[k]=getComputedStyle(p).color});p.remove()};
+const segs=l=>{let tot=0;const s=[];for(let i=0;i<l.pts.length-1;i++){const a=l.pts[i],b=l.pts[i+1];const len=Math.hypot((b[0]-a[0])*W/VW,(b[1]-a[1])*H/VH);s.push({a,b,len});tot+=len}return{s,tot}};
+const at=(l,d)=>{const g=l.g;d=((d%g.tot)+g.tot)%g.tot;for(const s of g.s){if(d<=s.len){const f=d/s.len;return[(s.a[0]+(s.b[0]-s.a[0])*f)*W/VW,(s.a[1]+(s.b[1]-s.a[1])*f)*H/VH,Math.atan2((s.b[1]-s.a[1])*H/VH,(s.b[0]-s.a[0])*W/VW)]}d-=s.len}return[0,0,0]};
+const stPos=(l,v)=>{if(l.pts.length===2&&l.pts[0][0]===l.pts[1][0])return[l.pts[0][0],v];for(let i=0;i<l.pts.length-1;i++){const a=l.pts[i],b=l.pts[i+1];if(v>=Math.min(a[0],b[0])&&v<=Math.max(a[0],b[0])&&a[1]===b[1])return[v,a[1]]}return[v,l.pts[0][1]]};
+const size=()=>{const r=box.getBoundingClientRect();W=r.width;H=r.height;const dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);resolve();L.forEach(l=>l.g=segs(l));draw(performance.now())};
+const draw=now=>{
+  if(!W)return;
+  const t=(now-t0)/1000,sx=W/VW,sy=H/VH,lw=Math.max(7,Math.min(12,W/90));
+  ctx.clearRect(0,0,W,H);
+  ctx.save();ctx.translate(0,scrollOff);
+  /* faint grid */
+  ctx.strokeStyle=cols["--rule"];ctx.lineWidth=1;
+  for(let x=0;x<=W;x+=40){ctx.beginPath();ctx.moveTo(x,-40);ctx.lineTo(x,H+40);ctx.stroke()}
+  for(let y=-40;y<=H+40;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  /* lines */
+  ctx.lineCap="round";ctx.lineJoin="round";
+  L.forEach(l=>{ctx.strokeStyle=cols[l.k];ctx.lineWidth=lw;ctx.beginPath();l.pts.forEach((p,i)=>i?ctx.lineTo(p[0]*sx,p[1]*sy):ctx.moveTo(p[0]*sx,p[1]*sy));ctx.stroke()});
+  /* packets */
+  L.forEach((l,li)=>{for(let k=0;k<3;k++){const d=(reduce?0:t*(60+li*14))+k*l.g.tot/3+li*90;const[x,y,a]=at(l,d);ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle=cols["--bg"];ctx.strokeStyle=cols["--ink"];ctx.lineWidth=2.5;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-14,-lw/2-2,28,lw+4,(lw+4)/2);else ctx.rect(-14,-lw/2-2,28,lw+4);ctx.fill();ctx.stroke();ctx.restore()}});
+  /* stations and labels */
+  const showLbl=W>=560;
+  ctx.font=`600 ${W<760?13:15}px Figtree, system-ui, sans-serif`;ctx.textBaseline="middle";
+  L.forEach(l=>l.st.forEach(([v,name,side])=>{const[px,py]=stPos(l,v);const x=px*sx,y=py*sy,r=lw*.75;
+    ctx.fillStyle=cols["--bg"];ctx.strokeStyle=cols["--ink"];ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.stroke();
+    if(!showLbl)return;
+    let tx=x,ty=y-r-14,al="center";if(side==="down")ty=y+r+16;if(side==="right"){tx=x+r+10;ty=y;al="left"}
+    ctx.textAlign=al;ctx.lineWidth=5;ctx.strokeStyle=cols["--bg"];ctx.strokeText(name,tx,ty);ctx.fillStyle=cols["--ink"];ctx.fillText(name,tx,ty)}));
+  /* hub */
+  const hx=500*sx,hy=210*sy,hr=lw*2.1;
+  ctx.fillStyle=cols["--ink"];ctx.beginPath();ctx.arc(hx,hy,hr+5,0,7);ctx.fill();
+  ctx.fillStyle=cols["--bg"];ctx.beginPath();ctx.arc(hx,hy,hr,0,7);ctx.fill();
+  ctx.fillStyle=cols["--ink"];ctx.textAlign="center";ctx.font=`800 ${Math.round(hr*.95)}px Figtree, system-ui, sans-serif`;ctx.fillText("AN",hx,hy+1);
+  ctx.restore();
+};
+let raf=0,vis=true;
+const loop=now=>{draw(now);raf=vis&&!reduce?requestAnimationFrame(loop):0};
+const ro=new ResizeObserver(size);ro.observe(box);
+if("IntersectionObserver" in window){const vio=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf&&!reduce)raf=requestAnimationFrame(loop)});vio.observe(box)}
+if(!reduce){raf=requestAnimationFrame(loop);addEventListener("scroll",()=>{scrollOff=Math.min(40,scrollY*.08)},{passive:true})}
+const mo=new MutationObserver(()=>{resolve();draw(performance.now())});mo.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{resolve();draw(performance.now())});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(performance.now()));
+}
+</script>
+</body>
+</html>
