@@ -110,6 +110,17 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 @media(max-width:600px){.projects{grid-template-columns:minmax(0,1fr)}.tl>li{grid-template-columns:28px minmax(0,1fr)}.tl .when{grid-column:2;text-align:left;order:-1}.tl .stn{grid-row:1/span 2;grid-column:1}.tl>li::after{left:11px}.links a{padding:8px 9px;font-size:14px}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.line li{transition:none}.pre .line li{transform:none}.btn:hover{transform:none}}
 </style>
+
+<style>
+/* plainer look */
+#prog,#mapbox,.legend,.brand svg,.line h3 i,.proj .tag i,h2 > .dot,.tl .stn{display:none!important}
+.links a::before,.line li::before,.line li::after,.line::before,.line::after,h2::before,h2::after{display:none!important}
+.links a,.line li,h2{padding-left:0!important}
+.line li{border-top:0!important;padding-top:0!important}
+.line ul{gap:0 18px}
+.tl > li{grid-template-columns:120px 1fr!important;background:none!important;border:0!important}
+.tl::before,.tl::after,.tl > li::before,.tl > li::after{display:none!important}
+</style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
